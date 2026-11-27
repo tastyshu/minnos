@@ -16,10 +16,10 @@ export const LANDING_COPY = {
   subtitle: 'Bu yıl hangi Minnoş anları damga vurdu?',
   ctaText: 'BAŞLA',
   loadingSteps: [
-    { threshold: 0.0, text: 'Minnoş uyanıyor...' },
-    { threshold: 0.32, text: 'Minnoş arşivi toplanıyor...' },
-    { threshold: 0.68, text: 'Müzikler ve anılar hizalanıyor...' },
-    { threshold: 0.94, text: 'Özetin neredeyse hazır!' },
+    { threshold: 0.0, text: 'İçerikler yükleniyor...' },
+    { threshold: 0.32, text: 'Medya hazırlanıyor...' },
+    { threshold: 0.68, text: 'Sesler senkronlanıyor...' },
+    { threshold: 0.92, text: 'Son dokunuşlar...' },
   ],
 };
 
