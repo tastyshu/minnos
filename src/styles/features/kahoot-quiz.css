@@ -1,0 +1,514 @@
+/* ==========================================================================
+   KAHOOT! QUİZ, GERİ BİLDİRİM & MÜZİK SENKRONLU PODYUM
+   ========================================================================== */
+
+.kahoot-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-kahoot);
+  background: radial-gradient(circle at 50% 20%, #5c22ba 0%, var(--kahoot-purple) 52%, var(--kahoot-dark) 100%);
+  padding: calc(76px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.k-bg-shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.k-shape {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.06);
+  --base-rot: 0deg;
+  animation: kShapeFloat 9s ease-in-out infinite alternate;
+}
+.k-s2 { animation-duration: 11s; animation-delay: -3s; }
+.k-s3 { animation-duration: 8s; animation-delay: -5s; }
+.k-s4 { animation-duration: 13s; animation-delay: -7s; }
+
+@keyframes kShapeFloat {
+  0%   { transform: translate3d(0, 0, 0) rotate(var(--base-rot, 0deg)); }
+  100% { transform: translate3d(12px, -18px, 0) rotate(calc(var(--base-rot, 0deg) + 16deg)); }
+}
+.k-s1 {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  top: -50px;
+  right: -60px;
+}
+.k-s2 {
+  width: 170px;
+  height: 170px;
+  --base-rot: 45deg;
+  bottom: 90px;
+  left: -70px;
+  border-radius: 18px;
+}
+.k-s3 {
+  width: 120px;
+  height: 120px;
+  border-radius: 18px;
+  top: 42%;
+  right: -35px;
+  --base-rot: 18deg;
+}
+.k-s4 {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  bottom: -95px;
+  right: -45px;
+}
+
+/* Kahoot Soru Giriş Ekranı */
+.k-intro-screen {
+  justify-content: center;
+  align-items: center;
+}
+
+.k-intro-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 350px;
+  text-align: center;
+  animation: animKineticRise 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.k-pill-badge {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.k-intro-qcard {
+  padding: 26px 20px;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1d1d1f;
+  box-shadow: 0 14px 0 rgba(0, 0, 0, 0.2), 0 22px 44px rgba(0, 0, 0, 0.35);
+}
+
+.k-intro-qcard h2 {
+  margin: 0;
+  font-size: clamp(1.22rem, 5.2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.k-intro-loader-wrap {
+  margin: 26px auto 12px;
+  width: 82%;
+  height: 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.k-intro-loader-bar {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 99px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.k-intro-hint {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Kahoot Aktif Soru Ekranı — Ortalanmış, Sıkı & Boşluksuz Düzen */
+.k-top-hud {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.k-qnum-pill,
+.k-score-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.k-main-center {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding-bottom: 24px;
+  min-height: 0;
+}
+
+.k-timer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.k-timer-ring {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #864cbf;
+  border: 3px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.k-timer-ring.is-urgent {
+  background: var(--kahoot-red);
+  animation: urgentPulse 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes urgentPulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.13); }
+}
+
+.k-question-banner {
+  padding: 16px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #18181b;
+  text-align: center;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.16), 0 14px 28px rgba(0, 0, 0, 0.26);
+  animation: animKineticRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.k-question-banner h2 {
+  margin: 0;
+  font-size: clamp(1.06rem, 4.5vw, 1.28rem);
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.k-media-box {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  max-height: min(26vh, 210px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+}
+
+.k-media-box img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: min(26vh, 206px);
+  object-fit: contain;
+  display: block;
+}
+
+/* Sade, temiz orijinal beyaz Kahoot! logosu (kutusuz & yazısız) */
+.k-logo-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.k-logo-svg {
+  display: block;
+  height: auto;
+}
+
+.k-logo-intro .k-logo-svg {
+  width: 152px;
+  margin-bottom: 12px;
+}
+
+.k-logo-question .k-logo-svg {
+  width: 124px;
+  margin: 0 auto 4px;
+}
+
+.k-logo-podium .k-logo-svg {
+  width: 148px;
+  margin-bottom: 4px;
+}
+
+.k-countdown-track {
+  flex: 1;
+  height: 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.k-countdown-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ffd166, #ffffff);
+  transform-origin: left center;
+  transform: scaleX(1);
+  will-change: transform;
+}
+
+/* 2x2 İkonik Kahoot Cevap Blokları — Sorunun hemen altında, sıfır gereksiz boşluk */
+.k-options-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.k-opt-btn {
+  position: relative;
+  min-height: 82px;
+  padding: 12px 12px;
+  border-radius: 14px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.14s ease, opacity 0.25s ease, filter 0.25s ease;
+  /* 'backwards': giriş bitince transform serbest -> basma & doğru-cevap efektleri çalışır */
+  animation: cardStaggerPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+.k-opt-btn:nth-child(2) { animation-delay: 0.06s; }
+.k-opt-btn:nth-child(3) { animation-delay: 0.12s; }
+.k-opt-btn:nth-child(4) { animation-delay: 0.18s; }
+
+.k-opt-btn:active:not(:disabled) {
+  transform: translateY(3px) scale(0.97);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.k-opt-red { background: var(--kahoot-red); }
+.k-opt-blue { background: var(--kahoot-blue); }
+.k-opt-yellow { background: var(--kahoot-yellow); }
+.k-opt-green { background: var(--kahoot-green); }
+
+.k-opt-shape {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  color: #ffffff;
+  opacity: 0.96;
+}
+
+.k-opt-text {
+  font-size: clamp(0.84rem, 3.5vw, 0.96rem);
+  font-weight: 800;
+  line-height: 1.24;
+  word-break: break-word;
+}
+
+.k-opt-mark {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.k-opt-btn.is-dimmed {
+  opacity: 0.34;
+  filter: grayscale(0.3);
+  transform: scale(0.95);
+}
+
+.k-opt-btn.is-correct {
+  z-index: 2;
+  box-shadow: 0 0 0 3px #ffffff, 0 8px 26px rgba(38, 137, 12, 0.55);
+  animation: kCorrectPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes kCorrectPop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.1) rotate(-1.5deg); }
+  100% { transform: scale(1.04) rotate(0deg); }
+}
+
+.k-fb-icon {
+  animation: kIconPop 0.55s cubic-bezier(0.34, 1.7, 0.64, 1) 0.12s backwards;
+}
+
+@keyframes kIconPop {
+  0%   { transform: scale(0) rotate(-90deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.k-opt-btn.is-wrong {
+  animation: kShake 0.4s ease;
+  opacity: 0.72;
+}
+
+@keyframes kShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-8px); }
+  45% { transform: translateX(7px); }
+  70% { transform: translateX(-5px); }
+}
+
+/* Geri Bildirim Kartı — alttan yüzen panel olarak açılır, ortalanmış soruyu asla zıplatmaz */
+.k-feedback-sheet {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(16px + var(--safe-bottom));
+  z-index: 12;
+  padding: 14px 16px;
+  border-radius: 18px;
+  color: #ffffff;
+  animation: animKineticRise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
+}
+
+.k-feedback-sheet.is-correct {
+  background: linear-gradient(135deg, #26890c, #186407);
+  border: 2px solid rgba(255, 255, 255, 0.32);
+}
+
+.k-feedback-sheet.is-wrong {
+  background: linear-gradient(135deg, #d91b3a, #970f28);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.k-fb-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.k-fb-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.k-fb-title {
+  font-size: 1.12rem;
+  font-weight: 900;
+}
+
+.k-next-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #18181b;
+  font-size: 0.94rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+  transition: transform 0.14s ease;
+}
+
+.k-next-btn:active {
+  transform: translateY(2px);
+}
+
+/* Kısa mobil ekranlar (iPhone SE, 360x640, WhatsApp/Instagram WebView) için taşmasız Kahoot düzeni */
+@media (max-height: 700px) {
+  .kahoot-screen {
+    padding: calc(68px + var(--safe-top)) 14px calc(14px + var(--safe-bottom));
+  }
+  .k-main-center {
+    gap: 9px;
+    padding-bottom: 10px;
+  }
+  .k-logo-question .k-logo-svg {
+    width: 104px;
+    margin-bottom: 2px;
+  }
+  .k-question-banner {
+    padding: 12px 14px;
+  }
+  .k-media-box,
+  .k-media-box img {
+    max-height: min(23vh, 160px);
+  }
+  .k-timer-ring {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+  .k-options-grid {
+    gap: 8px;
+  }
+  .k-opt-btn {
+    min-height: 68px;
+    padding: 10px 11px;
+    gap: 6px;
+  }
+  .k-opt-shape {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-height: 600px) {
+  .k-logo-question .k-logo-svg {
+    width: 90px;
+  }
+  .k-media-box,
+  .k-media-box img {
+    max-height: min(20vh, 124px);
+  }
+  .k-opt-btn {
+    min-height: 58px;
+    padding: 8px 10px;
+  }
+}

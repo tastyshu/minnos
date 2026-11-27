@@ -1,0 +1,492 @@
+/* ==========================================================================
+   HATIRA & ÖZET EKRANI — Anı Kartı, Arka Plan Parıltıları & İndirme
+   ========================================================================== */
+
+.share-screen {
+  width: 100%;
+  height: 100%;
+  background: #09090b;
+  padding: calc(62px + var(--safe-top)) 16px calc(18px + var(--safe-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.share-stage {
+  width: 100%;
+  max-width: 356px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   HATIRA KARTI (MEMORY CARD)
+   ========================================================================== */
+
+.memory-card {
+  position: relative;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--mc-bg);
+  color: var(--mc-ink);
+  border: 1px solid var(--mc-border);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.54);
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+  animation: mcCardIn 0.6s cubic-bezier(0.18, 0.9, 0.26, 1) backwards;
+}
+
+/* Üst ince vurgu şeridi */
+.memory-card::before {
+  content: '';
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 4px;
+  background: var(--mc-accent);
+  transition: background-color 0.28s ease;
+}
+
+@keyframes mcCardIn {
+  0%   { opacity: 0; transform: translate3d(0, 28px, 0) scale3d(0.95, 0.95, 1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+
+/* Kart içi yumuşak arka plan ışıkları, halkalar ve parıltı partikülleri */
+.mc-bg-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mc-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.mc-orb-1 {
+  top: -54px;
+  right: -54px;
+  width: 210px;
+  height: 210px;
+  background: radial-gradient(circle, var(--mc-glow1) 0%, transparent 72%);
+  animation: mcOrbDrift 7s ease-in-out infinite alternate;
+}
+
+.mc-orb-2 {
+  bottom: -62px;
+  left: -62px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, var(--mc-glow2) 0%, transparent 72%);
+  animation: mcOrbDrift 8.5s ease-in-out 1.2s infinite alternate-reverse;
+}
+
+@keyframes mcOrbDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-10px, 12px, 0) scale(1.08); }
+}
+
+.mc-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--mc-ring);
+}
+
+.mc-ring-1 {
+  top: -46px;
+  right: -46px;
+  width: 148px;
+  height: 148px;
+}
+
+.mc-ring-2 {
+  bottom: -64px;
+  left: -64px;
+  width: 176px;
+  height: 176px;
+  border-style: dashed;
+}
+
+.mc-star {
+  position: absolute;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: var(--mc-sparkle);
+  animation: mcTwinkle 3.2s ease-in-out infinite alternate;
+}
+
+.mc-star.s1 { top: 62px; right: 24px; font-size: 0.8rem; animation-delay: 0s; }
+.mc-star.s2 { top: 118px; right: 56px; font-size: 0.56rem; animation-delay: 1.1s; }
+.mc-star.s3 { bottom: 68px; right: 22px; font-size: 0.7rem; animation-delay: 2.1s; }
+
+.mc-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--mc-sparkle);
+  animation: mcTwinkle 3.8s ease-in-out infinite alternate;
+}
+
+.mc-dot.d1 { top: 82px; right: 78px; animation-delay: 0.4s; }
+.mc-dot.d2 { top: 132px; left: 22px; width: 3px; height: 3px; animation-delay: 1.4s; }
+.mc-dot.d3 { bottom: 96px; right: 44px; width: 3.5px; height: 3.5px; animation-delay: 0.9s; }
+.mc-dot.d4 { bottom: 56px; left: 32px; animation-delay: 1.9s; }
+
+@keyframes mcTwinkle {
+  0%   { opacity: 0.28; transform: scale(0.84); }
+  100% { opacity: 0.95; transform: scale(1.16); }
+}
+
+/* Ön İçerik Katmanı */
+.mc-inner {
+  position: relative;
+  z-index: 1;
+  padding: 15px 18px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Üst Başlık */
+.mc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--mc-border);
+}
+
+.mc-brand {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mc-ink);
+}
+
+.mc-year {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: var(--mc-accent);
+}
+
+/* Ana Sayı: "426 anı" */
+.mc-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  padding: 4px 0 2px;
+  text-align: left;
+}
+
+.mc-total-num {
+  font-family: var(--font-display);
+  font-size: 3.35rem;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: var(--mc-ink);
+}
+
+.mc-total-unit {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--mc-accent);
+}
+
+/* Fotoğraflı Yılın Karesi Bloğu */
+.mc-poty-card {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 13px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 15px;
+  background: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+}
+
+.mc-poty-thumb {
+  width: 92px;
+  aspect-ratio: 1 / 1;
+  padding: 3.5px;
+  border-radius: 12px;
+  background: var(--mc-photo-bg);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mc-poty-thumb img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  object-fit: cover;
+  display: block;
+}
+
+.mc-poty-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+}
+
+.mc-kicker {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--mc-muted);
+  text-align: left;
+}
+
+.mc-poty-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--mc-ink);
+}
+
+.mc-poty-date {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--mc-muted);
+}
+
+/* Minnoş Türleri (Top 4 — tüm numaralar aynı renkte) */
+.mc-types-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.mc-type-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mc-type-row {
+  display: flex;
+  align-items: baseline;
+  gap: 11px;
+  padding: 6.5px 0;
+  text-align: left;
+}
+
+.mc-type-row + .mc-type-row {
+  border-top: 1px solid var(--mc-border);
+}
+
+.mc-type-rank {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--mc-muted);
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.mc-type-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--mc-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Alt İmza Bandı (DGKO) */
+.mc-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--mc-footer-bg);
+  border-top: 1px solid var(--mc-border);
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mc-note {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--mc-ink);
+}
+
+.mc-sig {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mc-accent);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   KONTROLLER — 3 Renk Seçici + İndir & Tekrar İzle
+   ========================================================================== */
+
+.mc-controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: mcControlsIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+}
+
+@keyframes mcControlsIn {
+  0%   { opacity: 0; transform: translate3d(0, 12px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.mc-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.mc-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.24);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mc-swatch:active {
+  transform: scale(0.88);
+}
+
+.mc-swatch.is-selected {
+  transform: scale(1.18);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+}
+
+.mc-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mc-btn {
+  height: 46px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: transform 0.14s ease, background-color 0.2s ease;
+}
+
+.mc-btn:active {
+  transform: scale3d(0.96, 0.96, 1);
+}
+
+.mc-btn-primary {
+  background: #ffffff;
+  color: #09090b;
+}
+
+.mc-btn-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.mc-toast {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.84);
+  min-height: 17px;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+.mc-toast.is-visible {
+  opacity: 1;
+}
+
+/* Kısa mobil ekranlarda tek ekrana sığan kompakt düzen */
+@media (max-height: 700px) {
+  .share-screen {
+    padding: calc(56px + var(--safe-top)) 14px calc(12px + var(--safe-bottom));
+  }
+  .share-stage {
+    gap: 10px;
+  }
+  .mc-inner {
+    padding: 12px 15px;
+    gap: 10px;
+  }
+  .mc-total-num {
+    font-size: 2.8rem;
+  }
+  .mc-total-unit {
+    font-size: 1.04rem;
+  }
+  .mc-poty-card {
+    grid-template-columns: 78px 1fr;
+    gap: 11px;
+    padding: 8px;
+  }
+  .mc-poty-thumb {
+    width: 78px;
+  }
+  .mc-type-row {
+    padding: 5px 0;
+  }
+  .mc-type-name {
+    font-size: 0.85rem;
+  }
+  .mc-footer {
+    padding: 9px 15px;
+  }
+  .mc-controls {
+    gap: 9px;
+  }
+  .mc-btn {
+    height: 42px;
+    font-size: 0.82rem;
+  }
+}

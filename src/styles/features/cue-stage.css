@@ -1,0 +1,556 @@
+/* ==========================================================================
+   ZAMAN KODLU ANİMASYON SAHNESİ (CUE STAGE) & BİLEŞENLER
+   ========================================================================== */
+
+.cue-stage {
+  --cue-glow-c1: rgba(255, 42, 118, 0.27);
+  --cue-glow-c2: rgba(255, 42, 118, 0.1);
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(56px + var(--safe-top)) 20px calc(56px + var(--safe-bottom));
+  pointer-events: none;
+  contain: layout style;
+}
+
+/* Koyu sahnelerde yalnızca ekranda aktif yazı/kart varken yumuşakça yayılan geniş radyal glow */
+.cue-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(116vw, 480px);
+  height: min(116vw, 480px);
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--cue-glow-c1) 0%,
+    var(--cue-glow-c2) 34%,
+    rgba(0, 0, 0, 0) 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.48s ease;
+}
+
+.cue-stage.has-cue:not(.is-light-canvas)::before {
+  opacity: 0.94;
+}
+
+.cue-stage.glow-red {
+  --cue-glow-c1: rgba(255, 38, 108, 0.27);
+  --cue-glow-c2: rgba(255, 38, 108, 0.1);
+}
+
+.cue-stage.glow-blue {
+  --cue-glow-c1: rgba(56, 189, 248, 0.27);
+  --cue-glow-c2: rgba(37, 99, 235, 0.1);
+}
+
+.cue-stage.glow-green {
+  --cue-glow-c1: rgba(52, 211, 153, 0.27);
+  --cue-glow-c2: rgba(16, 185, 129, 0.1);
+}
+
+.cue-stage.glow-indigo {
+  --cue-glow-c1: rgba(99, 102, 241, 0.27);
+  --cue-glow-c2: rgba(56, 189, 248, 0.1);
+}
+
+.cue-item {
+  position: absolute;
+  width: calc(100% - 36px);
+  max-width: 400px;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.cue-item.pos-top { top: calc(96px + var(--safe-top)); }
+.cue-item.pos-bottom { bottom: calc(54px + var(--safe-bottom)); }
+.cue-item.pos-full {
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Duraklatıldığında CSS animasyonlarını da dondur! */
+.story-viewport.is-paused .cue-item,
+.story-viewport.is-paused .cue-item *,
+.story-viewport.is-paused .kahoot-screen * {
+  animation-play-state: paused !important;
+}
+
+/* --- Tipografi & Kart Bileşenleri (Telefonda Net, Rahat Okunur Ölçek) --- */
+
+.cue-kicker {
+  display: inline-block;
+  margin-bottom: 11px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(10, 10, 14, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.cue-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.62rem, 6.4vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.65), 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+
+.cue-heading-sub {
+  font-size: clamp(1.28rem, 5.1vw, 1.62rem);
+  margin-bottom: 8px;
+}
+
+.cue-heading-photo {
+  font-size: clamp(1.42rem, 5.6vw, 1.78rem);
+  margin-bottom: 6px;
+}
+
+.cue-heading-top5 {
+  font-size: clamp(1.46rem, 5.8vw, 1.82rem);
+  margin-bottom: 4px;
+}
+
+/* Wrapped kinetik tipografi: her kelime eğimli şekilde sırayla yükselir */
+.kw {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 0% 100%;
+  animation: kwRise 0.78s cubic-bezier(0.2, 0.9, 0.25, 1.15) var(--kd, 0s) both;
+}
+
+@keyframes kwRise {
+  0%   { opacity: 0; transform: translate3d(0, 0.6em, 0) rotate(6deg) scale3d(0.9, 0.9, 1); }
+  55%  { opacity: 1; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale3d(1, 1, 1); }
+}
+
+/* Harf harf zıplayan logo */
+.lc {
+  display: inline-block;
+  opacity: 0;
+  animation: lcPop 0.72s cubic-bezier(0.2, 1.4, 0.3, 1) var(--kd, 0s) both;
+}
+
+@keyframes lcPop {
+  0%   { opacity: 0; transform: translate3d(0, 0.65em, 0) scale3d(0.45, 0.45, 1) rotate(-12deg); }
+  45%  { opacity: 1; }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg); }
+}
+
+/* Alt yazı: kalın başlıktan ince üst çizgi, hafif ağırlık ve ferah ritimle netçe ayrışır */
+.cue-body {
+  position: relative;
+  margin: 22px auto 0;
+  padding-top: 14px;
+  max-width: 306px;
+  font-size: clamp(0.9rem, 3.55vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.58;
+  letter-spacing: 0.014em;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.88),
+    0 1px 4px rgba(0, 0, 0, 0.78);
+}
+
+.cue-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 2px;
+  margin-left: -14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.ui-icon {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+/* Parlak sarı Spotify Wrapped sahneleri için keskin koyu tipografi modu (tone: 'dark') */
+.cue-item.tone-dark .cue-kicker {
+  background: #09090b;
+  border-color: rgba(9, 9, 11, 0.2);
+  color: #ffffff;
+}
+
+.cue-item.tone-dark .cue-heading {
+  color: #09090b;
+  text-shadow: 0 2px 14px rgba(255, 255, 255, 0.3);
+}
+
+.cue-item.tone-dark .cue-body {
+  color: rgba(18, 18, 22, 0.82);
+  font-weight: 500;
+  text-shadow: none;
+}
+
+.cue-item.tone-dark .cue-body::before {
+  background: rgba(9, 9, 11, 0.32);
+}
+
+.cue-item.tone-dark .photo-frame {
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.34),
+    0 0 0 2px rgba(9, 9, 11, 0.14);
+}
+
+.cue-item.tone-dark .photo-date-pill {
+  background: #09090b;
+  border-color: rgba(9, 9, 11, 0.2);
+  color: #ffffff;
+}
+
+/* Başlıktan sonra yavaş & akıcı gelen alt yazı varyasyonları */
+.cue-body-delayed {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cue-body-delayed.body-anim-rise {
+  transform: translate3d(0, 18px, 0);
+  animation: cueBodyRise 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--body-delay, 1.5s) forwards;
+}
+
+.cue-body-delayed.body-anim-slide {
+  transform: translate3d(-24px, 0, 0);
+  animation: cueBodySlide 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--body-delay, 1.5s) forwards;
+}
+
+.cue-body-delayed.body-anim-pop {
+  transform: scale3d(0.86, 0.86, 1);
+  animation: cueBodyPop 0.95s cubic-bezier(0.22, 1.24, 0.36, 1) var(--body-delay, 1.5s) forwards;
+}
+
+.cue-body-delayed.body-anim-bloom {
+  transform: translate3d(0, 12px, 0) scale3d(0.95, 0.95, 1);
+  animation: cueBodyBloom 1.15s cubic-bezier(0.16, 1, 0.3, 1) var(--body-delay, 1.5s) forwards;
+}
+
+@keyframes cueBodyRise {
+  0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale3d(0.97, 0.97, 1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+
+@keyframes cueBodySlide {
+  0%   { opacity: 0; transform: translate3d(-24px, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes cueBodyPop {
+  0%   { opacity: 0; transform: scale3d(0.82, 0.82, 1); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+@keyframes cueBodyBloom {
+  0%   { opacity: 0; transform: translate3d(0, 12px, 0) scale3d(0.94, 0.94, 1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+
+/* Slayt 1: "Merhaba Azra|" -> Backspace ile sil -> "Merhaba Muhterem|" (kutusuz, saf tipografi) */
+.name-correction-wrap {
+  margin-bottom: 10px;
+}
+
+.nc-type-line {
+  margin: 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  font-size: clamp(1.38rem, 6.2vw, 2.15rem);
+}
+
+.nc-typed-name {
+  display: inline-block;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.nc-typed-name.is-corrected {
+  animation: ncCorrectedPop 0.36s cubic-bezier(0.2, 1.25, 0.35, 1);
+}
+
+@keyframes ncCorrectedPop {
+  0%   { transform: scale3d(1, 1, 1); }
+  45%  { transform: scale3d(1.06, 1.06, 1); }
+  100% { transform: scale3d(1, 1, 1); }
+}
+
+.nc-cursor {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.92em;
+  margin-left: 3px;
+  border-radius: 2px;
+  background: #ffffff;
+  vertical-align: -0.08em;
+  animation: ncCursorBlink 0.72s steps(2, start) infinite;
+  transition: opacity 0.35s ease;
+}
+
+.nc-cursor.is-typing {
+  animation: none;
+  opacity: 1;
+}
+
+.nc-cursor.is-done {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes ncCursorBlink {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Slayt 1: Orijinal Canlı Renkli "Minnoş Wrapped 2026" — Yavaş, Canlı & Abartısız Hareketli */
+.cue-logo-lockup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 10px;
+  /* WRAPPED etiketi çarptığında tüm logo sarsılır, sonra süzülür */
+  animation:
+    logoImpact 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) 0.98s,
+    logoGentleFloat 3.6s ease-in-out 1.45s infinite alternate;
+}
+
+@keyframes logoImpact {
+  0%   { transform: translate3d(0, 0, 0); }
+  25%  { transform: translate3d(0, 6px, 0); }
+  55%  { transform: translate3d(0, -2px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes logoGentleFloat {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -6px, 0); }
+}
+
+/* WRAPPED çarptığı an arkadan iki kez yayılan tek seferlik şok halkası */
+.logo-pulse-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 190px;
+  height: 190px;
+  margin-left: -95px;
+  margin-top: -95px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 165, 206, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: logoRingExpand 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.98s;
+}
+
+.logo-pulse-ring.ring-b {
+  border-color: rgba(255, 255, 255, 0.45);
+  animation-delay: 1.16s;
+}
+
+@keyframes logoRingExpand {
+  0%   { opacity: 0.85; transform: scale3d(0.4, 0.4, 1); }
+  100% { opacity: 0; transform: scale3d(1.9, 1.9, 1); }
+}
+
+.logo-sparkle {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.78);
+}
+.logo-sparkle.sp-1 { top: 4px; left: 13%; animation: spTwinkle 2.1s ease-in-out 0.6s infinite alternate; }
+.logo-sparkle.sp-2 { bottom: 14px; right: 13%; font-size: 1.15rem; animation: spTwinkle 2.5s ease-in-out 0.95s infinite alternate; }
+.logo-sparkle.sp-3 { top: 26%; right: 8%; font-size: 0.8rem; color: #ffd1e6; animation: spTwinkle 1.9s ease-in-out 1.2s infinite alternate; }
+.logo-sparkle.sp-4 { bottom: 32%; left: 9%; font-size: 1.25rem; color: #ffd1e6; animation: spTwinkle 2.3s ease-in-out 0.8s infinite alternate; }
+
+@keyframes spTwinkle {
+  0%   { opacity: 0.15; transform: translate3d(0, 0, 0) scale3d(0.72, 0.72, 1) rotate(0deg); }
+  100% { opacity: 1; transform: translate3d(0, -4px, 0) scale3d(1.22, 1.22, 1) rotate(22deg); }
+}
+
+.logo-kicker-anim {
+  margin-bottom: 4px;
+  opacity: 0;
+  animation: cueBodyRise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+}
+
+.logo-word-main {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 11vw, 3.3rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  color: #ffffff;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+/* Orijinal sevilen canlı pembe-magenta WRAPPED etiketi: SERTÇE ÇARPAR + parıltı + salınım */
+.logo-word-accent {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-display);
+  display: inline-block;
+  padding: 6px 20px;
+  border-radius: 13px;
+  background: linear-gradient(120deg, #ff1b6b, #ff6aa8);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  font-size: clamp(1.24rem, 5.5vw, 1.66rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  box-shadow: 0 12px 30px rgba(255, 27, 107, 0.45), 0 6px 18px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  animation:
+    logoAccentSnap 0.64s cubic-bezier(0.2, 0.8, 0.2, 1) 0.72s forwards,
+    logoAccentSway 2.8s ease-in-out 1.4s infinite alternate;
+}
+
+@keyframes logoAccentSnap {
+  0%   { opacity: 0; transform: scale3d(2.6, 2.6, 1) rotate(-16deg); }
+  45%  { opacity: 1; transform: scale3d(0.9, 0.9, 1) rotate(-1.5deg); }
+  70%  { transform: scale3d(1.06, 1.06, 1) rotate(-3.6deg); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1) rotate(-3deg); }
+}
+
+@keyframes logoAccentSway {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) rotate(-3deg) scale3d(1, 1, 1); }
+  100% { opacity: 1; transform: translate3d(0, -2px, 0) rotate(-1.2deg) scale3d(1.03, 1.03, 1); }
+}
+
+.logo-accent-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -65%;
+  width: 50%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+  animation: ctaShimmerPass 3.2s ease-in-out 1.6s infinite;
+  pointer-events: none;
+}
+
+.logo-year-pill {
+  margin-top: 6px;
+  padding: 5px 19px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #09090b;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  animation: yearDrop 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.35) 1.2s forwards;
+}
+
+@keyframes yearDrop {
+  0%   { opacity: 0; transform: translate3d(0, -26px, 0) scale3d(0.8, 0.8, 1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+
+.cue-logo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Açılış slaytının en altında zarif "made by Tasty" imza animasyonu */
+.logo-creator-credit {
+  position: absolute;
+  left: 50%;
+  bottom: calc(28px + var(--safe-bottom));
+  transform: translate3d(-50%, 10px, 0);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: creatorCreditIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.65s forwards;
+}
+
+@keyframes creatorCreditIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 12px, 0) scale3d(0.94, 0.94, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.logo-creator-prefix {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.logo-creator-name {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.logo-creator-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 55%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  pointer-events: none;
+  animation: creatorSheen 2.8s ease-in-out 2.2s infinite;
+}
+
+@keyframes creatorSheen {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%  { opacity: 1; }
+  42%  { transform: translate3d(340%, 0, 0); opacity: 0; }
+  100% { transform: translate3d(340%, 0, 0); opacity: 0; }
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2026 Özetin Hazır</title>
+  <meta name="description" content="Minnoş Wrapped" />
+
+  <!-- Sosyal Medya & WhatsApp Paylaşım Önizlemesi (Open Graph / Twitter) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://tastyshu.github.io/minnos/" />
+  <meta property="og:title" content="2026 Özetin Hazır" />
+  <meta property="og:description" content="Minnoş Wrapped" />
+  <meta property="og:image" content="https://tastyshu.github.io/minnos/assets/images/og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="2026 Özetin Hazır" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="2026 Özetin Hazır" />
+  <meta name="twitter:description" content="Minnoş Wrapped" />
+  <meta name="twitter:image" content="https://tastyshu.github.io/minnos/assets/images/og-preview.png" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/images/og-preview.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800;9..40,900&family=Montserrat:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Temel Tasarım Değişkenleri & Animasyon Ön Ayarları -->
+  <link rel="stylesheet" href="src/styles/base/tokens.css" />
+  <link rel="stylesheet" href="src/styles/base/animations.css" />
+
+  <!-- Özellik Bazlı Modüler Stiller (Paralel Yükleme) -->
+  <link rel="stylesheet" href="src/styles/features/landing.css" />
+  <link rel="stylesheet" href="src/styles/features/story.css" />
+  <link rel="stylesheet" href="src/styles/features/cue-stage.css" />
+  <link rel="stylesheet" href="src/styles/features/cue-cards.css" />
+  <link rel="stylesheet" href="src/styles/features/kahoot-quiz.css" />
+  <link rel="stylesheet" href="src/styles/features/kahoot-podium.css" />
+  <link rel="stylesheet" href="src/styles/features/share.css" />
+</head>
+<body>
+  <!-- ====================================================================== -->
+  <!-- ÖN-YÜKLEME EKRANI (Minnoş Kafa SVG Loader — Tüm Medya Hazırlanınca Açılır) -->
+  <!-- ====================================================================== -->
+  <div id="preloaderScreen" class="preloader-screen" role="status" aria-live="polite" aria-label="İçerikler yükleniyor">
+    <div class="preloader-inner">
+      <div class="preloader-cat" aria-hidden="true">
+        <svg class="preloader-cat-svg" viewBox="0 0 120 112" width="104" height="97" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Minnoş'un tombul kafa silüeti için kırpma maskesi -->
+            <clipPath id="minnosHeadClip">
+              <path d="M60 27 C84 27 101 41 102 62 C103 82 86 96 60 96 C34 96 17 82 18 62 C19 41 36 27 60 27 Z" />
+            </clipPath>
+            <radialGradient id="minnosWhiteFur" cx="50%" cy="62%" r="58%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="72%" stop-color="#f3efe9" />
+              <stop offset="100%" stop-color="#ddd6cc" />
+            </radialGradient>
+            <linearGradient id="minnosGreyFur" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#76787e" />
+              <stop offset="65%" stop-color="#909298" />
+              <stop offset="100%" stop-color="#a8a9ae" />
+            </linearGradient>
+            <radialGradient id="minnosEyeIris" cx="46%" cy="42%" r="56%">
+              <stop offset="0%" stop-color="#e8d67a" />
+              <stop offset="62%" stop-color="#bfa548" />
+              <stop offset="100%" stop-color="#7d6b28" />
+            </radialGradient>
+          </defs>
+
+          <!-- Yukarı süzülen minik kalpler -->
+          <g class="minnos-hearts">
+            <path class="minnos-heart h1" d="M94 24 C94 21.4 91.5 19.6 89.2 20.6 C87.8 21.2 87.3 22.6 87.3 22.6 C87.3 22.6 86.8 21.2 85.4 20.6 C83.1 19.6 80.6 21.4 80.6 24 C80.6 27.6 87.3 31.4 87.3 31.4 C87.3 31.4 94 27.6 94 24 Z" fill="#ff3d6e" />
+            <path class="minnos-heart h2" d="M34 19 C34 17 32.1 15.6 30.3 16.4 C29.2 16.9 28.8 18 28.8 18 C28.8 18 28.4 16.9 27.3 16.4 C25.5 15.6 23.6 17 23.6 19 C23.6 21.8 28.8 24.8 28.8 24.8 C28.8 24.8 34 21.8 34 19 Z" fill="#ff7aa2" />
+            <path class="minnos-heart h3" d="M64 11 C64 9.5 62.6 8.5 61.2 9.1 C60.4 9.4 60 10.2 60 10.2 C60 10.2 59.6 9.4 58.8 9.1 C57.4 8.5 56 9.5 56 11 C56 13.1 60 15.4 60 15.4 C60 15.4 64 13.1 64 11 Z" fill="#ff5484" />
+          </g>
+
+          <!-- Minnoş'un kafası (hafif nefes & sallanma) -->
+          <g class="minnos-head">
+            <!-- Sol kulak -->
+            <g class="minnos-ear-l">
+              <path d="M26 44 L21 17 C21 15 23.5 14 25.5 15.5 L45 29 Z" fill="#7c7e84" stroke="#66686e" stroke-width="1.5" stroke-linejoin="round" />
+              <!-- Sol kulakta Minnoş'un hafif krem/şeftali lekesi -->
+              <path d="M27 20 L38 28 L30 33 Z" fill="#d9b38c" opacity="0.68" />
+              <path d="M27 37 L25.5 22 L38 30 Z" fill="#dfa5b0" opacity="0.82" />
+            </g>
+
+            <!-- Sağ kulak (ara sıra hafifçe kıpırdar) -->
+            <g class="minnos-ear-r">
+              <path d="M94 44 L99 17 C99 15 96.5 14 94.5 15.5 L75 29 Z" fill="#7c7e84" stroke="#66686e" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M93 37 L94.5 22 L82 30 Z" fill="#dfa5b0" opacity="0.82" />
+            </g>
+
+            <!-- Tombul beyaz kafa tabanı -->
+            <path
+              d="M60 27 C84 27 101 41 102 62 C103 82 86 96 60 96 C34 96 17 82 18 62 C19 41 36 27 60 27 Z"
+              fill="url(#minnosWhiteFur)"
+            />
+
+            <!-- Minnoş'a özel gri tekir şapka, şeftali dokunuş ve burun üstü beyaz şerit -->
+            <g clip-path="url(#minnosHeadClip)">
+              <!-- Sol gri tekir kürk parçası -->
+              <path
+                d="M14 24 L61 24 L56 49 C52 58 46 61 36 63 C25 65 20 71 14 75 Z"
+                fill="url(#minnosGreyFur)"
+              />
+              <!-- Sağ gri tekir kürk parçası (ortada hafif eğimli beyaz şerit bırakır) -->
+              <path
+                d="M106 24 L64 24 L62 47 C64 56 71 61 82 63 C94 65 100 71 106 75 Z"
+                fill="url(#minnosGreyFur)"
+              />
+              <!-- Sol üstte Minnoş'un karakteristik sıcak krem/şeftali yaması -->
+              <ellipse cx="37" cy="34" rx="11" ry="6.5" transform="rotate(-14 37 34)" fill="#d9b28a" opacity="0.58" />
+              <!-- Alın tekir M çizgileri -->
+              <path d="M46 31 Q49 39 51 46 M60 28 L59.5 41 M74 31 Q71 39 69 46" stroke="#52555c" stroke-width="2.1" stroke-linecap="round" opacity="0.62" />
+              <!-- Yanak tekir çizgileri -->
+              <path d="M21 53 Q28 54 34 56 M20 60 Q27 61 32 62" stroke="#52555c" stroke-width="1.8" stroke-linecap="round" opacity="0.5" />
+              <path d="M99 53 Q92 54 86 56 M100 60 Q93 61 88 62" stroke="#52555c" stroke-width="1.8" stroke-linecap="round" opacity="0.5" />
+              <!-- Yumuşak çene gölgesi -->
+              <ellipse cx="60" cy="96" rx="28" ry="8" fill="#cfc7bc" opacity="0.45" />
+            </g>
+
+            <!-- Tombul beyaz yanak yastıkları (bıyık yastığı) -->
+            <ellipse cx="48.5" cy="74.5" rx="14.5" ry="10.5" fill="#ffffff" opacity="0.92" />
+            <ellipse cx="71.5" cy="74.5" rx="14.5" ry="10.5" fill="#ffffff" opacity="0.92" />
+            <!-- Hafif allık -->
+            <ellipse cx="34" cy="69" rx="5.5" ry="2.8" fill="#ff8fa8" opacity="0.22" />
+            <ellipse cx="86" cy="69" rx="5.5" ry="2.8" fill="#ff8fa8" opacity="0.22" />
+
+            <!-- Minnoş'un büyük altın-zeytin gözleri (göz kırpma animasyonlu) -->
+            <g class="minnos-eyes">
+              <!-- Sol göz -->
+              <ellipse cx="43" cy="56.5" rx="9.2" ry="8.8" fill="#23201d" />
+              <ellipse cx="43" cy="56.5" rx="7.9" ry="7.6" fill="url(#minnosEyeIris)" />
+              <ellipse cx="43.4" cy="56.5" rx="3.9" ry="5.6" fill="#111113" />
+              <circle cx="40.2" cy="53.6" r="2.2" fill="#ffffff" />
+              <circle cx="45.6" cy="59.2" r="0.95" fill="#ffffff" opacity="0.82" />
+
+              <!-- Sağ göz -->
+              <ellipse cx="77" cy="56.5" rx="9.2" ry="8.8" fill="#23201d" />
+              <ellipse cx="77" cy="56.5" rx="7.9" ry="7.6" fill="url(#minnosEyeIris)" />
+              <ellipse cx="76.6" cy="56.5" rx="3.9" ry="5.6" fill="#111113" />
+              <circle cx="74.2" cy="53.6" r="2.2" fill="#ffffff" />
+              <circle cx="79.6" cy="59.2" r="0.95" fill="#ffffff" opacity="0.82" />
+            </g>
+
+            <!-- Minik pembe burun -->
+            <path d="M56.2 66.2 C56.2 64.8 63.8 64.8 63.8 66.2 C63.8 68.1 61.3 70.6 60 70.6 C58.7 70.6 56.2 68.1 56.2 66.2 Z" fill="#e68a9c" />
+            <ellipse cx="59.1" cy="66.4" rx="1.4" ry="0.7" fill="#ffd2dc" opacity="0.85" />
+
+            <!-- Tatlı ':3' kedi ağzı -->
+            <path d="M60 70.5 L60 73.2" stroke="#806d6d" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M52.5 74.2 Q56.3 77.6 60 73.4 Q63.7 77.6 67.5 74.2" stroke="#756363" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+            <!-- Uzun beyaz bıyıklar -->
+            <g stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" opacity="0.78">
+              <path d="M27 71 L8 67" />
+              <path d="M26 75.5 L6 76" />
+              <path d="M28 80 L10 84.5" />
+              <path d="M93 71 L112 67" />
+              <path d="M94 75.5 L114 76" />
+              <path d="M92 80 L110 84.5" />
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="preloader-meta">
+        <p class="preloader-status" id="preloaderStatus">Minnoş uyanıyor...</p>
+        <div class="preloader-track" aria-hidden="true">
+          <div class="preloader-fill" id="preloaderFill"></div>
+        </div>
+        <span class="preloader-pct" id="preloaderPct">%0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- AÇILIŞ EKRANI (Yatay Spotify Wrapped Kart Tasarımı)                    -->
+  <!-- ====================================================================== -->
+  <main id="landingScreen" class="landing-screen" aria-label="Minnoş Wrapped 2026 Açılış">
+    <div class="landing-ambient-glow" aria-hidden="true"></div>
+    <div class="landing-particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="landing-snow" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="landing-card-wrap" id="landingCardWrap">
+      <!-- Kartın üst kenarından bakan Minnoş maskotu -->
+      <div class="landing-minnos-peek" aria-hidden="true">
+        <svg class="landing-minnos-svg" viewBox="0 0 120 100" width="84" height="70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="landingMinnosClip">
+              <path d="M60 27 C84 27 101 41 102 62 C103 82 86 96 60 96 C34 96 17 82 18 62 C19 41 36 27 60 27 Z" />
+            </clipPath>
+            <radialGradient id="landingMinnosWhite" cx="50%" cy="62%" r="58%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="72%" stop-color="#f3efe9" />
+              <stop offset="100%" stop-color="#ddd6cc" />
+            </radialGradient>
+            <linearGradient id="landingMinnosGrey" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#76787e" />
+              <stop offset="65%" stop-color="#909298" />
+              <stop offset="100%" stop-color="#a8a9ae" />
+            </linearGradient>
+            <radialGradient id="landingMinnosEye" cx="46%" cy="42%" r="56%">
+              <stop offset="0%" stop-color="#e8d67a" />
+              <stop offset="62%" stop-color="#bfa548" />
+              <stop offset="100%" stop-color="#7d6b28" />
+            </radialGradient>
+          </defs>
+
+          <g class="minnos-head">
+            <g class="minnos-ear-l">
+              <path d="M26 44 L21 17 C21 15 23.5 14 25.5 15.5 L45 29 Z" fill="#7c7e84" stroke="#66686e" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M27 20 L38 28 L30 33 Z" fill="#d9b38c" opacity="0.68" />
+              <path d="M27 37 L25.5 22 L38 30 Z" fill="#dfa5b0" opacity="0.82" />
+            </g>
+            <g class="minnos-ear-r">
+              <path d="M94 44 L99 17 C99 15 96.5 14 94.5 15.5 L75 29 Z" fill="#7c7e84" stroke="#66686e" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M93 37 L94.5 22 L82 30 Z" fill="#dfa5b0" opacity="0.82" />
+            </g>
+            <path d="M60 27 C84 27 101 41 102 62 C103 82 86 96 60 96 C34 96 17 82 18 62 C19 41 36 27 60 27 Z" fill="url(#landingMinnosWhite)" />
+            <g clip-path="url(#landingMinnosClip)">
+              <path d="M14 24 L61 24 L56 49 C52 58 46 61 36 63 C25 65 20 71 14 75 Z" fill="url(#landingMinnosGrey)" />
+              <path d="M106 24 L64 24 L62 47 C64 56 71 61 82 63 C94 65 100 71 106 75 Z" fill="url(#landingMinnosGrey)" />
+              <ellipse cx="37" cy="34" rx="11" ry="6.5" transform="rotate(-14 37 34)" fill="#d9b28a" opacity="0.58" />
+              <path d="M46 31 Q49 39 51 46 M60 28 L59.5 41 M74 31 Q71 39 69 46" stroke="#52555c" stroke-width="2.1" stroke-linecap="round" opacity="0.62" />
+              <path d="M21 53 Q28 54 34 56 M20 60 Q27 61 32 62" stroke="#52555c" stroke-width="1.8" stroke-linecap="round" opacity="0.5" />
+              <path d="M99 53 Q92 54 86 56 M100 60 Q93 61 88 62" stroke="#52555c" stroke-width="1.8" stroke-linecap="round" opacity="0.5" />
+              <ellipse cx="60" cy="96" rx="28" ry="8" fill="#cfc7bc" opacity="0.45" />
+            </g>
+            <ellipse cx="48.5" cy="74.5" rx="14.5" ry="10.5" fill="#ffffff" opacity="0.92" />
+            <ellipse cx="71.5" cy="74.5" rx="14.5" ry="10.5" fill="#ffffff" opacity="0.92" />
+            <ellipse cx="34" cy="69" rx="5.5" ry="2.8" fill="#ff8fa8" opacity="0.22" />
+            <ellipse cx="86" cy="69" rx="5.5" ry="2.8" fill="#ff8fa8" opacity="0.22" />
+            <g class="minnos-eyes">
+              <ellipse cx="43" cy="56.5" rx="9.2" ry="8.8" fill="#23201d" />
+              <ellipse cx="43" cy="56.5" rx="7.9" ry="7.6" fill="url(#landingMinnosEye)" />
+              <ellipse cx="43.4" cy="56.5" rx="3.9" ry="5.6" fill="#111113" />
+              <circle cx="40.2" cy="53.6" r="2.2" fill="#ffffff" />
+              <circle cx="45.6" cy="59.2" r="0.95" fill="#ffffff" opacity="0.82" />
+              <ellipse cx="77" cy="56.5" rx="9.2" ry="8.8" fill="#23201d" />
+              <ellipse cx="77" cy="56.5" rx="7.9" ry="7.6" fill="url(#landingMinnosEye)" />
+              <ellipse cx="76.6" cy="56.5" rx="3.9" ry="5.6" fill="#111113" />
+              <circle cx="74.2" cy="53.6" r="2.2" fill="#ffffff" />
+              <circle cx="79.6" cy="59.2" r="0.95" fill="#ffffff" opacity="0.82" />
+            </g>
+            <path d="M56.2 66.2 C56.2 64.8 63.8 64.8 63.8 66.2 C63.8 68.1 61.3 70.6 60 70.6 C58.7 70.6 56.2 68.1 56.2 66.2 Z" fill="#e68a9c" />
+            <ellipse cx="59.1" cy="66.4" rx="1.4" ry="0.7" fill="#ffd2dc" opacity="0.85" />
+            <path d="M60 70.5 L60 73.2" stroke="#806d6d" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M52.5 74.2 Q56.3 77.6 60 73.4 Q63.7 77.6 67.5 74.2" stroke="#756363" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <g stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" opacity="0.78">
+              <path d="M27 71 L8 67" />
+              <path d="M26 75.5 L6 76" />
+              <path d="M28 80 L10 84.5" />
+              <path d="M93 71 L112 67" />
+              <path d="M94 75.5 L114 76" />
+              <path d="M92 80 L110 84.5" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <section class="landing-card" id="landingCard">
+        <div class="card-sheen" aria-hidden="true"></div>
+
+        <!-- Üst basamaklı kırmızı-pembe Wrapped şeridi -->
+        <div class="wrapped-ribbon wrapped-ribbon-top" aria-hidden="true">
+          <div class="ribbon-tile t1"></div>
+          <div class="ribbon-tile t2"></div>
+          <div class="ribbon-tile t3"></div>
+          <div class="ribbon-tile t4"></div>
+          <div class="ribbon-tile t5"></div>
+          <div class="ribbon-tile t6"></div>
+        </div>
+
+        <!-- Orta siyah alan & içerik -->
+        <div class="landing-content">
+          <h1 class="landing-title" id="landingTitle">2026 Özetin Hazır</h1>
+          <p class="landing-subtitle" id="landingSubtitle">Bu yıl hangi Minnoş anları damga vurdu?</p>
+
+          <div class="landing-cta-wrap" id="landingCtaWrap">
+            <button type="button" class="landing-cta" id="landingCta" disabled>
+              <span class="landing-cta-label" id="landingCtaLabel">BAŞLA</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Alt basamaklı kırmızı-pembe Wrapped şeridi -->
+        <div class="wrapped-ribbon wrapped-ribbon-bottom" aria-hidden="true">
+          <div class="ribbon-tile t1"></div>
+          <div class="ribbon-tile t2"></div>
+          <div class="ribbon-tile t3"></div>
+          <div class="ribbon-tile t4"></div>
+          <div class="ribbon-tile t5"></div>
+          <div class="ribbon-tile t6"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- STORY DENEYİMİ (9:16 Mobil Tam Ekran / Masaüstü Çerçeveli)              -->
+  <!-- ====================================================================== -->
+  <div id="storyShell" class="story-shell" aria-hidden="true">
+    <div class="story-viewport" id="storyViewport">
+      <div class="video-stage" id="videoStage" aria-hidden="true"></div>
+      <div class="story-scrim" id="storyScrim" aria-hidden="true"></div>
+
+      <div class="story-particles" id="storyParticles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="cue-stage" id="cueStage" aria-live="polite"></div>
+      <div class="interactive-layer" id="kahootLayer"></div>
+      <div class="interactive-layer" id="shareLayer"></div>
+
+      <div class="tap-zones" id="tapZones" aria-hidden="true">
+        <div class="tap-zone-prev" id="tapPrev"></div>
+        <div class="tap-zone-next" id="tapNext"></div>
+      </div>
+
+      <header class="story-chrome" id="storyChrome">
+        <div class="progress-bars" id="progressBars" role="progressbar" aria-label="Hikaye ilerlemesi"></div>
+
+        <div class="story-topbar">
+          <div class="story-brand" id="storyBrandTrigger">
+            <svg class="story-brand-ring" viewBox="0 0 112 30" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="brandCometGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2" />
+                  <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.2" />
+                </linearGradient>
+              </defs>
+              <rect
+                class="story-brand-comet"
+                x="0.75"
+                y="0.75"
+                width="110.5"
+                height="28.5"
+                rx="14.25"
+                ry="14.25"
+                fill="none"
+                stroke="url(#brandCometGrad)"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                vector-effect="non-scaling-stroke"
+                pathLength="100"
+              />
+            </svg>
+            <span class="story-brand-text" id="storyBrandText">2026 Özetin</span>
+          </div>
+
+          <div class="story-controls">
+            <button
+              type="button"
+              class="mini-ctrl-btn"
+              id="btnTogglePause"
+              aria-label="Duraklat veya Devam Et"
+            >
+              <svg class="icon-pause" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                <rect x="6" y="4" width="4.5" height="16" rx="1.5" />
+                <rect x="13.5" y="4" width="4.5" height="16" rx="1.5" />
+              </svg>
+              <svg class="icon-play" viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
+                <polygon points="6,4 20,12 6,20" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="mini-ctrl-btn"
+              id="btnToggleMute"
+              aria-label="Sesi Aç veya Kapat"
+            >
+              <svg class="icon-vol-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <svg class="icon-vol-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+                <line x1="22" y1="9" x2="16" y2="15" />
+                <line x1="16" y1="9" x2="22" y2="15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="paused-pill" id="pausedPill" aria-hidden="true">DURAKLATILDI</div>
+
+      <!-- Geliştirici Zamanlama Stüdyosu (?debug=1 / D tuşu / 3x dokunuş) -->
+      <aside class="debug-hud" id="debugHud" aria-label="Zamanlama Ayar Paneli"></aside>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

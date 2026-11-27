@@ -1,0 +1,290 @@
+/* ==========================================================================
+   GELİŞTİRİCİ ZAMANLAMA STÜDYOSU (?debug=1 / D tuşu / 3x dokunuş)
+   ========================================================================== */
+
+.debug-hud {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + var(--safe-bottom));
+  z-index: 50;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: rgba(10, 10, 16, 0.94);
+  border: 1px solid rgba(255, 77, 148, 0.45);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 0.72rem;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.debug-hud.is-open {
+  display: flex;
+}
+
+.dbg-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dbg-select {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+}
+
+.dbg-select option {
+  background: #14141c;
+  color: #ffffff;
+}
+
+.dbg-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.dbg-pill-btn,
+.dbg-icon-btn {
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  transition: background 0.15s ease;
+}
+
+.dbg-pill-btn {
+  padding: 0 8px;
+  min-width: 36px;
+}
+
+.dbg-icon-btn {
+  width: 28px;
+}
+
+.dbg-pill-btn.is-accent,
+.dbg-icon-btn.is-accent {
+  background: var(--wrapped-pink);
+  color: #ffffff;
+}
+
+.dbg-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.dbg-metric-box {
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dbg-metric-k {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.dbg-metric-v {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #ffd166;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dbg-v-audio {
+  color: #7dd3fc;
+}
+
+.dbg-v-audio.is-warn {
+  color: #fb7185;
+}
+
+.dbg-cue-banner {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  color: #86efac;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Görsel Cue Zaman Çizelgesi + Scrubber */
+.dbg-timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dbg-timeline-wrap.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.dbg-cue-track {
+  position: relative;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.dbg-cue-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 99px;
+  opacity: 0.52;
+  transition: opacity 0.16s ease;
+}
+
+.dbg-cue-bar.is-active {
+  opacity: 1;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.debug-hud input[type='range'] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--wrapped-pink);
+  cursor: pointer;
+}
+
+.dbg-cue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.dbg-cue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.62rem;
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.dbg-cue-chip.is-active {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--chip-c, #ff4d94);
+  color: #ffffff;
+}
+
+.dbg-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--chip-c, #ff4d94);
+}
+
+.dbg-chip-range {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  opacity: 0.72;
+}
+
+.dbg-transport-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.dbg-footer-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.5fr 0.9fr;
+  gap: 5px;
+}
+
+.dbg-transport-row button,
+.dbg-footer-row button {
+  height: 29px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background 0.14s ease, transform 0.1s ease;
+}
+
+.dbg-transport-row button:active,
+.dbg-footer-row button:active {
+  transform: scale(0.95);
+}
+
+.dbg-mark-btn {
+  background: rgba(255, 27, 107, 0.28) !important;
+  border: 1px solid rgba(255, 77, 148, 0.48);
+}
+
+.dbg-marks-bar {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dbg-marks-bar.has-marks {
+  display: flex;
+}
+
+.dbg-marks-lbl {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.56);
+  margin-right: 2px;
+}
+
+.dbg-mark-chip {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(255, 209, 102, 0.16);
+  border: 1px solid rgba(255, 209, 102, 0.34);
+  color: #ffd166;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+}

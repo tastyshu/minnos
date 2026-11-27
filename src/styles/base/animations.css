@@ -1,0 +1,167 @@
+/* ==========================================================================
+   ORTAK KEYFRAME'LER & CUE GİRİŞ / ÇIKIŞ ANİMASYON ÖN AYARLARI
+   Spotify Wrapped ruhunda keskin ivmeli, akıcı ve sıfır takılmalı GPU hareketleri.
+   ========================================================================== */
+
+@keyframes ctaShimmerPass {
+  0%   { transform: translate3d(0, 0, 0); }
+  45%  { transform: translate3d(460%, 0, 0); }
+  100% { transform: translate3d(460%, 0, 0); }
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Sert & çarpıcı Wrapped girişi */
+.anim-wrapped-slam {
+  animation: animWrappedSlam 0.68s cubic-bezier(0.18, 0.9, 0.24, 1) backwards;
+}
+/* Logo sahnesi kendi harf+damga koreografisine sahip -> dış ölçekle çarpışmaz */
+.cue-item.is-logo-intro.anim-wrapped-slam {
+  animation: animFadeScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animWrappedSlam {
+  0%   { opacity: 0; transform: scale3d(1.28, 1.28, 1); }
+  46%  { opacity: 1; transform: scale3d(0.97, 0.97, 1); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+/* Aşağıdan akıcı yükseliş */
+.anim-kinetic-rise {
+  animation: animKineticRise 0.82s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animKineticRise {
+  0%   { opacity: 0; transform: translate3d(0, 42px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Editoryal 3D katlanır açılış (abartısız, net ve tok) */
+.anim-flip-drop {
+  transform-origin: 50% 0%;
+  animation: animFlipDrop 0.86s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animFlipDrop {
+  0%   { opacity: 0; transform: perspective(800px) translate3d(0, -18px, 0) rotateX(-34deg) scale3d(0.96, 0.96, 1); }
+  62%  { opacity: 1; transform: perspective(800px) translate3d(0, 2px, 0) rotateX(4deg) scale3d(1, 1, 1); }
+  100% { opacity: 1; transform: perspective(800px) translate3d(0, 0, 0) rotateX(0deg) scale3d(1, 1, 1); }
+}
+
+/* Merkezden enerjik Wrapped açılışı */
+.anim-zoom-burst {
+  animation: animZoomBurst 0.76s cubic-bezier(0.18, 0.9, 0.28, 1) backwards;
+}
+@keyframes animZoomBurst {
+  0%   { opacity: 0; transform: scale3d(0.58, 0.58, 1); }
+  62%  { opacity: 1; transform: scale3d(1.04, 1.04, 1); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+/* Keskin yatay editoryal kayış (3D kart perspektifini korur) */
+.anim-split-reveal {
+  animation: animSplitReveal 0.78s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animSplitReveal {
+  0%   { opacity: 0; transform: translate3d(-38px, 0, 0) skewX(-5deg) scale3d(0.96, 0.96, 1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg) scale3d(1, 1, 1); }
+}
+
+/* Modern Wrapped açılı yükselme (eski sarkaç sallanması yerine akıcı editoryal oturuş) */
+.anim-elastic-swing {
+  animation: animElasticSwing 0.82s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animElasticSwing {
+  0%   { opacity: 0; transform: translate3d(0, 34px, 0) rotate(-3deg) scale3d(0.94, 0.94, 1); }
+  65%  { opacity: 1; transform: translate3d(0, -2px, 0) rotate(0.6deg) scale3d(1.01, 1.01, 1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale3d(1, 1, 1); }
+}
+
+/* Sağdan editoryal kayış (Slayt 4'te sola kayarak çıkışla mükemmel eşleşir) */
+.anim-skew-glide {
+  animation: animSkewGlide 0.78s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animSkewGlide {
+  0%   { opacity: 0; transform: translate3d(58px, 0, 0) skewX(-8deg); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+}
+
+/* Yarışma sahnesi: temiz ve orantılı giriş */
+.anim-spotlight-pop {
+  animation: animSpotlightPop 0.78s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animSpotlightPop {
+  0%   { opacity: 0; transform: translate3d(0, 26px, 0) scale3d(0.82, 0.82, 1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+
+/* Final: yumuşak sinematik açılış */
+.anim-cinematic-bloom {
+  animation: animCinematicBloom 1.15s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animCinematicBloom {
+  0%   { opacity: 0; transform: scale3d(1.07, 1.07, 1); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+/* 3D döner kart girişi */
+.anim-card-pop {
+  animation: animCardPop 0.74s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes animCardPop {
+  0%   { opacity: 0; transform: perspective(900px) translate3d(0, 30px, 0) rotateY(-18deg) rotateZ(-3deg) scale3d(0.92, 0.92, 1); }
+  100% { opacity: 1; transform: perspective(900px) translate3d(0, 0, 0) rotateY(0deg) rotateZ(0deg) scale3d(1, 1, 1); }
+}
+
+.anim-top5-cascade {
+  animation: animKineticRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes animFadeScale {
+  0%   { opacity: 0; transform: scale3d(0.93, 0.93, 1); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+@keyframes cardStaggerPop {
+  0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale3d(0.9, 0.9, 1); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+}
+
+/* ==========================================================================
+   ÇIKIŞ (OUT) ANİMASYONLARI — Hızlı hızlanan, keskin ve sahne uyumlu kapanışlar
+   ========================================================================== */
+
+.exit-fade-up {
+  animation: exitFadeUp 0.42s cubic-bezier(0.45, 0, 0.85, 0.35) forwards !important;
+}
+@keyframes exitFadeUp {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
+  100% { opacity: 0; transform: translate3d(0, -34px, 0) scale3d(0.95, 0.95, 1); }
+}
+
+/* Tünel / girdap geçişlerine doğru yumuşak "içinden geçme" */
+.exit-zoom-out {
+  animation: exitZoomOut 0.42s cubic-bezier(0.45, 0, 0.85, 0.35) forwards !important;
+}
+@keyframes exitZoomOut {
+  0%   { opacity: 1; transform: scale3d(1, 1, 1); }
+  100% { opacity: 0; transform: scale3d(1.18, 1.18, 1); }
+}
+
+/* Yatay editoryal kayış çıkışı */
+.exit-slide-left {
+  animation: exitSlideLeft 0.4s cubic-bezier(0.45, 0, 0.85, 0.35) forwards !important;
+}
+@keyframes exitSlideLeft {
+  0%   { opacity: 1; transform: translate3d(0, 0, 0) skewX(0deg); }
+  100% { opacity: 0; transform: translate3d(-72px, 0, 0) skewX(5deg); }
+}
+
+/* Sakin sinematik erime */
+.exit-dissolve {
+  animation: exitDissolve 0.46s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+}
+@keyframes exitDissolve {
+  0%   { opacity: 1; transform: scale3d(1, 1, 1); }
+  100% { opacity: 0; transform: scale3d(0.93, 0.93, 1); }
+}
